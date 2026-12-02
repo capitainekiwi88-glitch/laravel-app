@@ -7,42 +7,52 @@
 @endsection
 
 @section('content')
-        <section class="wish-login" aria-labelledby="login-title">
-          <div class="card wish-login__card">
+    <section class="wish-login" aria-labelledby="login-title">
+        <div class="card wish-login__card">
             <div class="card-body">
-              <h1 id="login-title" class="card-title">Connexion</h1>
-              <p class="wish-login__intro">
-                Connectez-vous pour proteger votre wishlist.
-              </p>
+                <h1 id="login-title" class="card-title">Connexion</h1>
+                <p class="wish-login__intro">
+                    Connectez-vous pour proteger votre wishlist.
+                </p>
 
-              <form class="wish-login__form" novalidate>
-                <label class="form-control" for="email">
-                  <span class="label-text">Email</span>
-                  <input id="email" type="email" class="input input-bordered" />
-                </label>
+                <form class="wish-login__form" method="POST" action="{{ route('login') }}">
+                    @csrf
 
-                <label class="form-control" for="password">
-                  <span class="label-text">Mot de passe</span>
-                  <input
-                    id="password"
-                    type="password"
-                    class="input input-bordered"
-                  />
-                </label>
+                    <label class="form-control" for="email">
+                        <span class="label-text">Email</span>
+                        <input id="email" name="email" type="email" class="input input-bordered"
+                            value="{{ old('email') }}" required />
+                    </label>
+                    @error('email')
+                        <p class="text-error">{{ $message }}</p>
+                    @enderror
 
-                <button class="btn btn-primary" type="submit">
-                  Se connecter
-                </button>
-              </form>
+                    <label class="form-control" for="password">
+                        <span class="label-text">Mot de passe</span>
+                        <input id="password" name="password" type="password" class="input input-bordered" required />
+                    </label>
+                    @error('password')
+                        <p class="text-error">{{ $message }}</p>
+                    @enderror
 
-              <div class="divider"></div>
+                    <label class="label cursor-pointer justify-start gap-2">
+                        <input type="checkbox" name="remember" value="1" class="checkbox" />
+                        <span class="label-text">Se souvenir de moi</span>
+                    </label>
 
-              <p class="wish-login__demo-title">Compte demo</p>
-              <p><strong>Email:</strong> demo@wishflix.com</p>
-              <p><strong>Mot de passe:</strong> demo1234</p>
+                    <button class="btn btn-primary" type="submit">
+                        Se connecter
+                    </button>
+                </form>
 
-              <a class="link link-primary" href="/">Retour au catalogue</a>
+                <div class="divider"></div>
+
+                <p class="wish-login__demo-title">Compte demo</p>
+                <p><strong>Email:</strong> demo@wishflix.com</p>
+                <p><strong>Mot de passe:</strong> demo1234</p>
+
+                <a class="link link-primary" href="/">Retour au catalogue</a>
             </div>
-          </div>
-        </section>
+        </div>
+    </section>
 @endsection
