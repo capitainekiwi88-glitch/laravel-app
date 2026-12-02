@@ -3,7 +3,10 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
- use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
+use App\Models\User;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -21,6 +24,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Model::preventLazyLoading(
             !app()->isProduction()
-        );  
+        );
+        Gate::define('admin', function (User $user) {
+            return $user->is_admin;
+        });
     }
 }

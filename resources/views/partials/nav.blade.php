@@ -12,9 +12,11 @@
         <a class="wishflix-shell__link" href="{{ route('wishlist') }}"> Wishlist
             <span class="badge badge-secondary badge-sm">3</span>
         </a>
+        @can('admin')
         <a class="wishflix-shell__link" href="{{ route('games.create') }}">
             Nouveau jeu
         </a>
+        @endcan
     </nav>
 
     <div class="navbar-end wishflix-shell__user">

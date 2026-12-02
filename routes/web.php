@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\GameController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WishlistController;
 
 Route::get('/', [GameController::class, 'index'])->name('home');
 
@@ -13,7 +14,14 @@ Route::get('/wishlist', function () {
     return view('wishlist');
 })->name('wishlist');
 
+Route::middleware(['auth', 'can:admin'])->group(function () {
+    Route::resource('games', GameController::class)
+        ->except(['index', 'show']);
+}); 
+Route::middleware('auth')->group(function () {
+    Route::post('/wishlist/{game}', 
+    [WishlistController::class, 'store'])->name('wishlist.store');
 
-Route::resource('games', GameController::class)->except(['index', 'show']);
+}); 
 
 require __DIR__.'/auth.php';
