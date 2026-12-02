@@ -15,4 +15,21 @@ class WishlistController extends Controller
 
         return back()->with('success', 'Jeu ajouté à votre wishlist !');
     }
+
+    public function index(Request $request)
+    {
+        $games = $request->user()
+            ->wishlist()
+            ->with(['category', 'platforms'])   // évite le N+1
+            ->get();
+
+        return view('wishlist', ['games' => $games]);
+    }
+
+    public function destroy(Request $request, Game $game)
+    {
+        $request->user()->wishlist()->detach($game->id);
+
+        return back()->with('success', 'Jeu retiré de votre wishlist.');
+    }
 }

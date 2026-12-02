@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WishFlix - @yield('title')</title>
     @vite(['resources/css/app.css'])
+    @if (session('success'))
+        <div role="alert" class="alert alert-success">
+            <span>{{ session('success') }}</span>
+        </div>
+    @endif
     @yield('styles')
     <link
       href="https://cdn.jsdelivr.net/npm/daisyui@5"

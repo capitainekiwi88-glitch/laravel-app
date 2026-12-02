@@ -2,142 +2,45 @@
 
 @section('title', 'Ma wishlist')
 
-@section('styles')
-    @vite('resources/css/wishlist.css')
-@endsection
-
 @section('content')
-        <section class="wish-wishlist">
-          <header class="wish-wishlist__header">
-            <h1>Ma wishlist</h1>
-            <p>Les jeux que vous avez mis de cote pour plus tard.</p>
-          </header>
+    <section class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-6">Ma wishlist</h1>
 
-          <div class="wish-wishlist__grid">
-            <article
-              class="card movie-card game-card"
-              aria-label="Jeu Elden Ring"
-            >
-              <figure class="game-card__cover">
-                <img
-                  src="https://via.assets.so/game.png?id=2&q=95&w=300&h=450&fit=cover"
-                  alt="Affiche de Elden Ring"
-                  width="300"
-                  height="450"
-                />
-              </figure>
+        @forelse ($games as $game)
+            @if ($loop->first)
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            @endif
 
-              <div class="card-body game-card__body">
-                <div class="game-card__badges">
-                  <span class="badge badge-secondary">Action</span>
-                  <span class="badge badge-success">Disponible</span>
+            <article class="card bg-base-100 shadow">
+                <figure>
+                    <img src="{{ $game->cover_url }}" alt="Couverture de {{ $game->title }}" />
+                </figure>
+                <div class="card-body">
+                    <h2 class="card-title">
+                        <a href="{{ route('games.show', $game) }}">{{ $game->title }}</a>
+                    </h2>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="badge badge-primary">{{ $game->category->name }}</span>
+                        <span class="badge badge-ghost">{{ $game->platforms->pluck('name')->join(', ') }}</span>
+                    </div>
+                    <div class="card-actions justify-end">
+                        <form method="POST" action="{{ route('wishlist.destroy', $game) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-sm btn-secondary">Retirer</button>
+                        </form>
+                    </div>
                 </div>
-
-                <h3 class="card-title game-card__title">Elden Ring</h3>
-                <p class="game-card__meta">2022 - PC, PS5, Xbox</p>
-
-                <div class="game-card__rating" aria-label="Note moyenne">
-                  <span class="game-card__rating-value">4.9</span>
-                  <span class="game-card__rating-max">/5</span>
-                </div>
-
-                <p class="game-card__synopsis">
-                  Un RPG d'action en monde ouvert développé par FromSoftware et
-                  George R.R. Martin.
-                </p>
-
-                <div class="card-actions game-card__actions">
-                  <a class="btn btn-sm btn-ghost" href="game-detail.html">
-                    Details
-                  </a>
-                  <button class="btn btn-sm btn-secondary">Retirer</button>
-                </div>
-              </div>
             </article>
 
-            <article
-              class="card movie-card game-card"
-              aria-label="Jeu Red Dead Redemption 2"
-            >
-              <figure class="game-card__cover">
-                <img
-                  src="https://via.assets.so/game.png?id=4&q=95&w=300&h=450&fit=cover"
-                  alt="Affiche de Red Dead Redemption 2"
-                  width="300"
-                  height="450"
-                />
-              </figure>
-
-              <div class="card-body game-card__body">
-                <div class="game-card__badges">
-                  <span class="badge badge-secondary">Aventure</span>
-                  <span class="badge badge-success">Disponible</span>
+            @if ($loop->last)
                 </div>
-
-                <h3 class="card-title game-card__title">
-                  Red Dead Redemption 2
-                </h3>
-                <p class="game-card__meta">2018 - PC, PS5, Xbox</p>
-
-                <div class="game-card__rating" aria-label="Note moyenne">
-                  <span class="game-card__rating-value">4.7</span>
-                  <span class="game-card__rating-max">/5</span>
-                </div>
-
-                <p class="game-card__synopsis">
-                  L'épopée de hors-la-loi Arthur Morgan et de la bande de Dutch
-                  van der Linde.
-                </p>
-
-                <div class="card-actions game-card__actions">
-                  <a class="btn btn-sm btn-ghost" href="game-detail.html">
-                    Details
-                  </a>
-                  <button class="btn btn-sm btn-secondary">Retirer</button>
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="card movie-card game-card"
-              aria-label="Jeu God of War"
-            >
-              <figure class="game-card__cover">
-                <img
-                  src="https://via.assets.so/game.png?id=5&q=95&w=300&h=450&fit=cover"
-                  alt="Affiche de God of War"
-                  width="300"
-                  height="450"
-                />
-              </figure>
-
-              <div class="card-body game-card__body">
-                <div class="game-card__badges">
-                  <span class="badge badge-secondary">Action</span>
-                  <span class="badge badge-success">Disponible</span>
-                </div>
-
-                <h3 class="card-title game-card__title">God of War</h3>
-                <p class="game-card__meta">2018 - PC, PS5</p>
-
-                <div class="game-card__rating" aria-label="Note moyenne">
-                  <span class="game-card__rating-value">4.8</span>
-                  <span class="game-card__rating-max">/5</span>
-                </div>
-
-                <p class="game-card__synopsis">
-                  Kratos et son fils Atreus entreprennent un voyage épique dans
-                  les royaumes nordiques.
-                </p>
-
-                <div class="card-actions game-card__actions">
-                  <a class="btn btn-sm btn-ghost" href="game-detail.html">
-                    Details
-                  </a>
-                  <button class="btn btn-sm btn-secondary">Retirer</button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
+            @endif
+        @empty
+            <div role="alert" class="alert alert-info">
+                <span>Votre wishlist est vide.</span>
+                <a href="{{ route('home') }}" class="btn btn-sm btn-primary">Parcourir le catalogue</a>
+            </div>
+        @endforelse
+    </section>
 @endsection

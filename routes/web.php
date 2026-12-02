@@ -20,11 +20,12 @@ Route::middleware(['auth', 'can:admin'])->group(function () {
     Route::resource('games', GameController::class)
         ->except(['index', 'show']);
 }); 
-Route::middleware('auth')->group(function () {
-    Route::post('/wishlist/{game}', 
-    [WishlistController::class, 'store'])->name('wishlist.store');
 
-}); 
+Route::middleware('auth')->group(function () {
+    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
+    Route::post('/wishlist/{game}', [WishlistController::class, 'store'])->name('wishlist.store');
+    Route::delete('/wishlist/{game}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
+});
 
 
 require __DIR__.'/auth.php';

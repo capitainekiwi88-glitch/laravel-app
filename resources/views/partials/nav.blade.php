@@ -9,9 +9,12 @@
         <a class="wishflix-shell__link wishflix-shell__link--active" href="{{ route('home') }}">
             Accueil
         </a>
-        <a class="wishflix-shell__link" href="{{ route('wishlist') }}"> Wishlist
-            <span class="badge badge-secondary badge-sm">3</span>
-        </a>
+        @auth
+            <a href="{{ route('wishlist') }}" class="btn btn-ghost btn-sm">
+                Wishlist
+                <span class="badge badge-sm">{{ Auth::user()->wishlist()->count() }}</span>
+            </a>
+        @endauth
         @can('admin')
         <a class="wishflix-shell__link" href="{{ route('games.create') }}">
             Nouveau jeu
